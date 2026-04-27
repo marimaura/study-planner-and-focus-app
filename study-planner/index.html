@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner & Focus App</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Красивые иконки -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Красивый шрифт -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Декоративные фоновые шары -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ШАПКА -->
+    <header class="app-header">
+      <div class="header-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div>
+        <h1>Study Planner</h1>
+        <p class="header-sub">Focus · Plan · Achieve</p>
+      </div>
+    </header>
+
+    <!-- ОСНОВНАЯ СЕТКА -->
+    <div class="main-grid">
+
+      <!-- ===================== ТАЙМЕР ===================== -->
+      <section class="card timer-card">
+        <div class="card-label"><i class="fas fa-hourglass-half"></i> Focus Timer</div>
+
+        <!-- Круговой прогресс-бар -->
+        <div class="timer-circle-wrap">
+          <svg class="progress-ring" width="220" height="220" viewBox="0 0 220 220">
+            <!-- Фоновый круг -->
+            <circle class="ring-bg" cx="110" cy="110" r="96" />
+            <!-- Прогресс -->
+            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96" />
+          </svg>
+          <!-- Время внутри круга -->
+          <div class="timer-display" id="timerDisplay">25:00</div>
+        </div>
+
+        <input type="number" id="timeInput" class="task-input"placeholder="Enter minutes..."min="1"/>  
+        
+        <!-- Кнопки управления -->
+        <div class="timer-controls">
+          <button class="btn btn-start" id="btnStart" onclick="startTimer()">
+            <i class="fas fa-play"></i> Start
+          </button>
+          <button class="btn btn-pause" id="btnPause" onclick="pauseTimer()" disabled>
+            <i class="fas fa-pause"></i> Pause
+          </button>
+          <button class="btn btn-reset" onclick="resetTimer()">
+            <i class="fas fa-rotate-left"></i> Reset
+          </button>
+        </div>
+
+        <!-- Статус таймера -->
+        <div class="timer-status" id="timerStatus">Ready to focus 🎯</div>
+      </section>
+
+      <!-- ===================== ЗАДАЧИ ===================== -->
+      <section class="card tasks-card">
+        <div class="card-label"><i class="fas fa-list-check"></i> Study Planner</div>
+
+        <!-- Форма добавления задачи -->
+        <div class="add-task-form">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="Add a new task..."
+            maxlength="100"
+            onkeydown="if(event.key==='Enter') addTask()"
+          />
+          <button class="btn btn-add" onclick="addTask()">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+
+        <!-- Счётчики задач -->
+        <div class="task-stats">
+          <span id="totalCount">0 tasks</span>
+          <span class="dot-sep">·</span>
+          <span id="doneCount" class="done-count">0 done</span>
+        </div>
+
+        <!-- Список задач -->
+        <ul class="task-list" id="taskList">
+          <!-- Задачи подгружаются через JS -->
+        </ul>
+
+        <!-- Пустое состояние -->
+        <div class="empty-state" id="emptyState">
+          <i class="fas fa-seedling"></i>
+          <p>No tasks yet.<br/>Add something to study!</p>
+        </div>
+      </section>
+
+    </div><!-- /main-grid -->
+  </div><!-- /app-wrapper -->
+
+  <!-- Звук окончания таймера (base64 короткий beep) -->
+  <audio id="doneSound" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
